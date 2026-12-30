@@ -1,7 +1,8 @@
-import { MethodType } from "./types";
+import { MethodType, StaffMember } from "./types";
 
 const API = "https://api.hackillinois.org";
-const APIv2 = "https://adonix.hackillinois.org";
+const APIv2 =
+    process.env.NEXT_PUBLIC_API_URL ?? "https://adonix.hackillinois.org";
 
 export class APIError extends Error {
     status: number;
@@ -49,4 +50,16 @@ export function subscribe(
         listName: listName,
         emailAddress: subscriber
     });
+}
+
+/** Every event year, newest first. */
+export async function getSeasons(): Promise<number[]> {
+    const { years } = await requestv2("GET", "/season/all/");
+    return years;
+}
+
+/** A year's staff, in no particular order. */
+export async function getStaff(year: number): Promise<StaffMember[]> {
+    const { staffInfo } = await requestv2("GET", `/staff/info/?year=${year}`);
+    return staffInfo;
 }

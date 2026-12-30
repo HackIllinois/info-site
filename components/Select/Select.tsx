@@ -5,20 +5,21 @@ import clsx from "clsx";
 
 type SelectProps = {
     options: readonly string[];
+    selected: string;
     titleStyle: string;
     optionStyle: string;
     selectedStyle: string;
-    setSelected: React.Dispatch<React.SetStateAction<string>>;
+    setSelected: (option: string) => void;
 };
 
 const Select: React.FC<SelectProps> = ({
     options,
+    selected,
     titleStyle,
     optionStyle,
     selectedStyle,
     setSelected
 }) => {
-    const [selected, setInnerSelected] = useState(options[0]);
     const [open, setOpen] = useState(false);
 
     const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -68,7 +69,6 @@ const Select: React.FC<SelectProps> = ({
                         <button
                             key={option}
                             onClick={() => {
-                                setInnerSelected(option);
                                 setSelected(option);
                                 setOpen(false);
                             }}
